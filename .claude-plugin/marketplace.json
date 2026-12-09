@@ -1,0 +1,12 @@
+{
+  "name": "verezem-skills",
+  "description": "Polina Verezemskaya's Claude Code skills for ocean biogeochemistry modelling.",
+  "owner": { "name": "Polina Verezemskaya" },
+  "plugins": [
+    {
+      "name": "workflow",
+      "source": "./plugins/workflow",
+      "description": "Lucia cluster rules, remote Claude sessions kept alive in tmux, and progress-meeting slides from my Marp template (verezem/Talks)."
+    }
+  ]
+}

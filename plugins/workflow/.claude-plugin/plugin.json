@@ -1,0 +1,6 @@
+{
+  "name": "workflow",
+  "version": "0.1.0",
+  "description": "Lucia cluster rules, remote Claude sessions kept alive in tmux, and progress-meeting slides from my Marp template (verezem/Talks).",
+  "author": { "name": "Polina Verezemskaya" }
+}
