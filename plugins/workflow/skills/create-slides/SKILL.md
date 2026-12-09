@@ -136,6 +136,11 @@ Then:
 2. Draft only after my yes. A new title or a new project without its name or university: ask, never guess.
 3. Faces only of the people I name, from `team/`; a face missing there: ask me for the photo. The talk folder is
    `drafts/YYYY-MM-DD-<short name>/`, from today's date and the title or project.
+4. When you suggest colleagues to cite, never propose people who have left the group: **Evgeny Ivanov, Lauranne
+   Alaerts, Riana Ny Randresihaja** (their photos stay in `team/` for old talks). **Lev Malcev** is a technician, not a
+   scientist: do not propose him as a scientific contributor. Who did what (as of 2026-12): **Luc Vandenbulcke**, the
+   NEMO 5.0-BAMHBI port; **Mathurin Choblet**, the physics setup and the river forcing; **Loïc Macé**, data only (CDOM
+   table, Argo), on the slides that show his data.
 
 ---
 
