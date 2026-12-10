@@ -123,9 +123,9 @@ Answer only what you want to change: without an answer, I keep the checked boxes
 - `[x]` A Sources slide
 - `[ ]` No Sources
 
-**9. Colleagues' faces**
+**9. Colleagues**
 - `[x]` Cite no one
-- `[ ]` Cite colleagues:
+- `[ ]` Name colleagues on the title slide:
   - For the project <project selected in 4>: …
 ````
 
@@ -134,7 +134,9 @@ Then:
 1. An unanswered question keeps its `[x]`. Apply my answers, send the **whole updated list**, and ask
    "Do you agree with all the choices?".
 2. Draft only after my yes. A new title or a new project without its name or university: ask, never guess.
-3. Faces only of the people I name, from `team/`; a face missing there: ask me for the photo. The talk folder is
+3. **No face photos on the slides** (this overrides the template's "Citing lab people" slide: never use `.team`).
+   Colleagues I name go on the title slide only: in its `credits` block, a `<b>WITH</b>` line after the presenter,
+   names with the affiliation superscripts of the template (and their role in a few words if I gave it). The talk folder is
    `drafts/YYYY-MM-DD-<short name>/`, from today's date and the title or project.
 4. When you suggest colleagues to cite, never propose people who have left the group: **Evgeny Ivanov, Lauranne
    Alaerts, Riana Ny Randresihaja** (their photos stay in `team/` for old talks). **Lev Malcev** is a technician, not a
@@ -180,7 +182,7 @@ Then:
 2. Build: `bash scripts/build.sh drafts/<talk>/talk.md`. Then render every slide to PNG and look at each one:
    `CHROME_PATH=<chrome> npx marp --no-stdin --html --allow-local-files --images png --theme-set theme -o
    drafts/<talk>/png/s.png -- drafts/<talk>/talk.md`. Check: nothing overflows, every box ends at the same height,
-   the maths renders, the faces sit in the corner.
+   the maths renders, no `.team` photo is left.
 3. No Chrome on the machine (usual on Lucia login nodes): ask me once whether to install
    `npx @puppeteer/browsers install chrome-headless-shell@stable` (about 200 MB, in `~/.cache`); if I say no, skip
    the PNGs and tell me the slides were not looked at.
