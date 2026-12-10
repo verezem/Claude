@@ -160,7 +160,7 @@ Then:
   No project: no project slide.
 - **Each experiment**: an **analysis** slide (`## name of the experiment`, then what we did: question, setup, the
   numbers that define it, no box), then a **result** slide (class `result`: the figure, the caption starting with
-  **Figure A.**, **B.**, … in slide order, exactly one one-line box). Add an explanation slide only when the result
+  **Figure 1.**, **2.**, … in slide order, numbers never letters, exactly one one-line box). Add an explanation slide only when the result
   needs a why that is not a figure.
 - **Boxes** say what the figure means for us: check each one against its figure, never claim more than it shows.
 - **Summary**: every Key result, every Problem, every Choice, one line each, in three columns (the third only if
@@ -216,7 +216,7 @@ This skill lives in `verezem/Claude` (`plugins/workflow/skills/create-slides/`):
 - [ ] Did the first reply send the questions list in its fixed format, and did I say yes to the updated list?
 - [ ] Is every result, number and citation from the session or from me, with placeholders for the rest?
 - [ ] Is every experiment an analysis slide then a result slide, with one box checked against its figure?
-- [ ] Do the figures fill their room, with captions labelled Figure A, B, … and boxes ending at the same height?
+- [ ] Do the figures fill their room, with captions numbered Figure 1, 2, … and boxes ending at the same height?
 - [ ] Did one agent review the figures only, and were its findings fixed?
 - [ ] Are the rule boxes, guides and RULE comments gone, and do the Summary and Sources collect what they should?
 - [ ] Is the draft a private artifact (or a PDF), with nothing committed or pushed?
