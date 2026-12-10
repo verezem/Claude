@@ -163,8 +163,12 @@ Then:
   **Figure 1.**, **2.**, … in slide order, numbers never letters, exactly one one-line box). Add an explanation slide only when the result
   needs a why that is not a figure.
 - **Boxes** say what the figure means for us: check each one against its figure, never claim more than it shows.
+- **Code** on a slide: a fenced block with its language (` ```python `), shown by the theme as one GitHub-like grey
+  box with compact lines; short lines, and the comments aligned in one column to the right of the longest line.
 - **Summary**: every Key result, every Problem, every Choice, one line each, in three columns (the third only if
-  there is a choice). **Sources**: every model and library used (name, use, link), then the sources not credited in
+  there is a choice). Problems to solve are only the ones still open: a problem the deck already mitigates (e.g. by the
+  next experiment) shows up as that experiment's Key result, and work under development is not a problem. Put the
+  main open problem first. **Sources**: every model and library used (name, use, link), then the sources not credited in
   a footnote; a project paper from its `project.yaml`.
 - **Maths** follows the three notation slides of the template (chemical species upright, wavelength as an argument,
   model and observation as upright subscripts).
