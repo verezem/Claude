@@ -6,7 +6,7 @@
     {
       "name": "workflow",
       "source": "./plugins/workflow",
-      "description": "Lucia cluster rules, remote Claude sessions kept alive in tmux, and progress-meeting slides from my Marp template (verezem/Talks)."
+      "description": "Lucia cluster rules, remote Claude sessions kept alive in tmux, progress-meeting slides from my Marp template (verezem/Talks), scientific figures and maps, HTML analysis reports and animated diagrams of a mechanism."
     }
   ]
 }

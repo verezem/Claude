@@ -1,0 +1,53 @@
+<!-- Body of a report of the create-report skill, English only. For a report in English and Russian (only when I ask),
+     give every text a sibling: <p lang="en">…</p><p lang="ru">…</p> (a <span lang="…"> inside a caption or the header),
+     and add the toggle in the header, after the date:
+     <span class="langs"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></span> -->
+<header>
+  <div class="top">
+    <span>Project: <a href="https://github.com/account/repository">Name of the project</a></span>
+    <span class="right">1 January 2027</span>
+  </div>
+  <h1>Project: what the report studies, said clearly</h1>
+  <p class="lede">Two sentences to recall <strong>the goal of the report</strong> and its content (what sections 1, 2, … are about), without any result: the results are in the conclusion.</p>
+</header>
+
+<section>
+  <h2>1. The message of the section, in a few words</h2>
+  <p>The message first, in one or two sentences without maths, with <em>one or two words</em> that carry it. Then the intuition, in simple words, in the same paragraph when it is the same idea.</p>
+  <aside class="remark">Remark: a caution, an assumption or an estimate, placed where it matters.</aside>
+  <p><strong>One idea of the section.</strong> The proof: <strong>what we observe, with the number that shows it</strong> (Fig. A), citing a source if needed (<a class="cite" href="#src-1"><strong>Author</strong>, Year</a>).</p>
+  <p><strong>In practice.</strong> The detail, only if it serves what follows: how it is done, a formula if it really helps, such as \(a_{\mathrm{CDOM}}(\lambda) = a^{*} C \, e^{-S(\lambda - 412)}\).</p>
+  <figure><div class="plate"><img alt="What the figure shows." src="figure-1.png"></div>
+  <figcaption><strong>What the figure shows.</strong> \(x\): …; \(y\): …; the <span class="blue">blue</span> curve is …, the <span class="amber">orange</span> one is ….</figcaption></figure>
+</section>
+
+<section>
+  <h2>2. Past work: what was wrong, what changed</h2>
+  <div class="trio">
+    <div><span class="label">Problem</span>What was wrong, with a number.</div>
+    <div><span class="label">Solution</span>What was put in place.</div>
+    <div><span class="label">What we observe</span><strong>Solved or not</strong>, with a number.</div>
+  </div>
+  <figure><div class="plate"><img alt="What the figure shows." src="figure-2.png"></div>
+  <figcaption><strong>What the figure shows.</strong> How to read it.</figcaption></figure>
+</section>
+
+<div class="closing">
+<fieldset class="box conclusion">
+  <legend>Conclusion</legend>
+  <ol><li>One sentence or a short paragraph per section, with <strong>the idea to keep, in a few words</strong> in bold.</li></ol>
+</fieldset>
+<fieldset class="box next">
+  <legend>Going further</legend>
+  <ul><li>What remains to check, with <strong>what to do</strong> in bold.</li><li>The next step already discussed: <strong>the decision or the action</strong>.</li></ul>
+</fieldset>
+</div>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li id="src-1">Author, A., &amp; Author, B. (Year). Title. Journal, volume(issue), pages. <a href="https://doi.org/">https://doi.org/…</a></li>
+  </ol>
+</section>
+
+<p class="versions"><strong>Versions:</strong> nemo5.0-bamhbi a1b2c3d (branch cdom), executable BLD/bin/nemo_cdomr.exe</p>

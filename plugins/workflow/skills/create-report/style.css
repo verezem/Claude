@@ -1,0 +1,110 @@
+/* The look of every report (see SKILL.md, § 3). The Bloom palette of my slides (verezem/Talks, theme/bloom.css), one
+   job per colour: deep teal for titles and bold (the idea to keep), amber for the 1-2 words that carry the message of
+   a section, teal for maths, links and labels (never for emphasis), slate for the text. Off-white page whatever the
+   theme of the reader; figures are multiplied onto the page, so their white background takes its colour. The fonts
+   of my slides: Source Serif 4 for the titles, Source Sans 3 for the text (embedded by build.py), two weights (400,
+   600), four sizes (34, 20, 16, 14 px). Running text justified and hyphenated in its language.
+   Adapted from style.css of Victor Mangeleer's create-report skill (VikVador/Claude), shared with his agreement. */
+:root {
+  --bg: #f7f7f5; --ink: #24313a; --ink-2: #555b66; --rule: #dddddd; --code-bg: #ececea;
+  --primary: #0e3a4a; --highlight: #17808f; --secondary: #c27c0e; --remark: #5b6472; --accent: var(--highlight);
+  --blue: #0072B2; --amber: #c27c00; --green: #009E73; --vermilion: #D55E00; --grey: #6f6f6f;
+  color-scheme: light;
+  --font: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --title: "Source Serif 4", Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+main { max-width: 960px; margin: 0 auto; display: grid; gap: 48px; counter-reset: figure; }
+/* Remarks: placed just before the text they concern; in the right margin at its level on wide screens, above it otherwise.
+   Slate, not red: red is kept for problems. */
+.remark { display: block; padding-left: 10px; border-left: 2px solid var(--remark); color: var(--remark); font-size: 14px; line-height: 1.45; }
+@media (min-width: 1320px) {
+  main { margin-left: calc((100vw - 1240px) / 2); }
+  .remark { position: absolute; left: calc(100% + 32px); width: 240px; margin-top: 14px; }
+  /* Out of the flow, the remark leaves the usual space to the text it faces, and starts level with it */
+  main section > .remark + *,
+  body.ru main section > .remark + [lang="en"] ~ [lang="ru"]:not([lang="ru"] + [lang="ru"]) { margin-top: 14px; }
+}
+/* Header: project, date and language toggle, the title, then two sentences that recall the goal and the content */
+header { display: grid; gap: 10px; }
+.top a { color: inherit; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px; font-size: 14px; color: var(--ink-2); }
+.top .right { display: flex; align-items: center; gap: 12px; }
+.langs { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
+.langs button { font: inherit; font-size: 13px; padding: 2px 10px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--primary); color: var(--bg); }
+.langs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* Bilingual reports only: English by default, Russian with the toggle */
+body:not(.ru) main [lang="ru"], body.ru main [lang="en"] { display: none; }
+/* Closing boxes, one under the other over the full width: the conclusion framed in teal (a key result, no tint),
+   what comes next framed in amber (open points) */
+.closing { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.box { border: 1px solid var(--c); background: transparent; border-radius: 6px; margin: 0; padding: 4px 18px 16px; min-width: 0; }
+.box legend { padding: 0 6px; font-weight: 600; color: var(--c); }
+.conclusion { --c: var(--highlight); }
+.next { --c: var(--secondary); }
+/* Sources: numbered, small; cited in the text as (First author et al., year) */
+.sources ol { font-size: 14px; color: var(--ink-2); gap: 12px; }
+.sources h2 + ol { margin-top: 18px; }
+.versions { font-size: 14px; color: var(--ink-2); }
+a.cite { color: inherit; text-decoration: none; }
+a.cite strong { color: var(--highlight); }
+a.cite:hover { text-decoration: underline; }
+h1, h2 { font-family: var(--title); font-weight: 600; margin: 0; text-wrap: balance; color: var(--primary); }
+h1 { font-size: 34px; line-height: 1.15; }
+h2 { font-size: 20px; line-height: 1.3; }
+strong, b, th { font-weight: 600; }
+strong, b { color: var(--primary); }
+em, i { font-style: normal; color: var(--secondary); }
+mjx-container { color: var(--highlight); }
+section, .box { position: relative; min-width: 0; }
+section > * + * { margin-top: 14px; }
+section > .remark + * { margin-top: 8px; }
+section > figure { margin-top: 28px; }
+section > p + p { margin-top: 20px; }
+/* A little more room under a section title */
+section > h2 { padding-bottom: 8px; }
+/* Running text justified, hyphenated in its language (every text carries its lang) */
+p, li, figcaption, .remark { text-align: justify; hyphens: auto; }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.3em; display: grid; gap: 8px; }
+ul > li::marker, ol > li::marker { color: var(--highlight); }
+a { color: var(--highlight); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lede, figcaption { color: var(--ink-2); }
+figcaption, table { font-size: 14px; }
+code { font-family: var(--mono); font-size: .875em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+figure { margin: 0; display: grid; gap: 8px; counter-increment: figure; }
+/* A curve named in a caption, in bold and in its colour in the figure */
+.blue { color: var(--blue); } .amber { color: var(--amber); } .green { color: var(--green); } .vermilion { color: var(--vermilion); } .grey { color: var(--grey); }
+figcaption .blue, figcaption .amber, figcaption .green, figcaption .vermilion, figcaption .grey { font-weight: 600; }
+figcaption::before { content: "Fig. " counter(figure, upper-alpha) ". "; font-weight: 600; color: var(--primary); }
+figure .plate { overflow-x: auto; }
+figure img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.plate.svg svg { display: block; width: 100%; height: auto; color: var(--ink); font-family: var(--font); }
+figcaption { line-height: 1.5; }
+.table-wrap { overflow-x: auto; border-top: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Problem, solution, observation: three columns, stacked on a phone */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.trio > div { border-top: 2px solid var(--rule); padding-top: 8px; min-width: 0; }
+.trio .label { display: block; font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+@media (max-width: 640px) { .trio { grid-template-columns: 1fr; } }
+/* Diagrams and animations of the create-diagram skill: never smaller than readable, scrolled sideways on a phone */
+svg.diagram { display: block; width: 100%; min-width: 600px; height: auto; font-family: var(--font); }
+/* An animation: controls, text of the step and drawing held together in a light frame */
+.plate.anim { border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 8px; padding: 12px; }
+.player { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); font-size: 13px; color: var(--ink-2); }
+.player button { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+.player button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.player button:focus-visible, .player input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.player input[type="range"] { flex: 1 1 160px; min-width: 120px; accent-color: var(--ink); }
+/* The text of the current step, on a light shade: it explains what the drawing below shows */
+.step-text { margin-bottom: 14px; min-height: 3.4em; padding: 10px 14px; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: 6px; }

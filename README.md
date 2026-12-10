@@ -9,6 +9,9 @@ one push updates them all. Structure and several skills come from Victor Mangele
 | `cluster-lucia`  | Lucia rules: account `bsmfc`, partitions, BUh credits, scratch wipes, quotas, modules         |
 | `cluster-remote` | a Claude Code session kept alive in tmux on a login node, driven through Remote Control      |
 | `create-slides`  | progress-meeting slides from my Marp template [verezem/Talks](https://github.com/verezem/Talks) |
+| `create-figure`  | rules for scientific figures and maps, `plot_style.py`, `maps.py` (from VikVador/Claude)      |
+| `create-report`  | one-page HTML analysis reports in the look of my slides, `build.py` (from VikVador/Claude)    |
+| `create-diagram` | step-by-step animated diagrams of a mechanism, `diagram.js` (from VikVador/Claude)            |
 
 ## Install on a machine
 
